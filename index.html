@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>红桃8 · 六重测验</title>
+    <title>红桃8 · 八重测验</title>
     <style>
         /* 样式与之前完全相同（略作精简） */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -333,7 +333,7 @@
             }
         })();
 
-        // ===== 六题数据（原始顺序，包含新分数） =====
+        // ===== 八题数据（原始顺序） =====
         const baseQuestions = [
             {
                 question: "Beef 的座号是：",
@@ -355,7 +355,7 @@
             },
             {
                 question: "下列哪个选项不是描述Beef",
-                options: ["Gay", "小方", "牛二", "Beef"],
+                options: ["Gay", "小方", "牛二", "甜美柔和"],
                 handleOption: function(value) {
                     if (value === "牛二") return { message: '回答正确', type: 'correct', points: 3 };
                     return { message: '回答错误', type: 'wrong', points: 0 };
@@ -385,8 +385,36 @@
                 options: ["是", "不是"],
                 handleOption: function(value) {
                     if (value === "是") return { message: '回答正确', type: 'correct', points: 20 };
-                    if (value === "不是") return { message: '这题很基础，答错加-20分', type: 'info', points: -20 };
+                    if (value === "不是") return { message: '对Beef的基础认知不足，得-20分', type: 'info', points: -20 };
                     return { message: '回答错误', type: 'wrong', points: 0 };
+                }
+            },
+            {
+                question: "Beef老家在",
+                options: ["香港", "湖南永州", "新加坡", "湖南衡阳"],
+                handleOption: function(value) {
+                    if (value === "湖南衡阳") return { message: '回答正确', type: 'correct', points: 10 };
+                    if (value === "新加坡") return { message: '并非王禹皓', type: 'info', points: 0 };
+                    if (value === "香港") return { message: '注意审题：老家', type: 'info', points: 0 };
+                    if (value === "湖南永州") return { message: '你记错了', type: 'info', points: 0 };
+                    return { message: '回答错误', type: 'wrong', points: 0 };
+                }
+            },
+            // ===== 第八题 =====
+            {
+                question: "红桃8（♥8）的含义是",
+                options: [
+                    "红桃♥：喜欢；8：Josh。红桃8（♥8）：喜欢Josh",
+                    "红桃8（♥8）英文Heart Eight，HE：他，代指Josh。",
+                    "Beef打牌时拿到4个8误把红桃8（♥8）当单牌打出去了",
+                    "红桃8（♥8）是Josh最喜欢的牌"
+                ],
+                handleOption: function(value) {
+                    if (value === "红桃♥：喜欢；8：Josh。红桃8（♥8）：喜欢Josh") {
+                        return { message: '回答正确', type: 'correct', points: 15 };
+                    } else {
+                        return { message: '对Beef的基础认知不足，得-8.33分', type: 'info', points: -8.33 };
+                    }
                 }
             }
         ];
@@ -410,7 +438,7 @@
             if (Number.isInteger(displayScore)) {
                 scoreDisplay.textContent = `🏆 得分: ${displayScore}`;
             } else {
-                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(1)}`;
+                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)}`; // 显示两位小数
             }
         }
 
@@ -457,7 +485,7 @@
                 renderQuestion();
             } else {
                 hideModal();
-                alert('🎉 所有题目已完成！你的总分是 ' + (Number.isInteger(score) ? score : score.toFixed(1)) + ' 分');
+                alert('🎉 所有题目已完成！你的总分是 ' + (Number.isInteger(score) ? score : score.toFixed(2)) + ' 分');
                 currentQuestionIndex = 0;
             }
         }
