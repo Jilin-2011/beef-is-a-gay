@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 九重测验</title>
     <style>
-        /* 样式与之前完全相同（略作精简） */
+        /* ===== 基础样式（与之前相同） ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -194,11 +194,13 @@
             line-height: 1.4;
             text-align: center;
         }
+
+        /* ===== 选项组：默认横向，允许换行 ===== */
         .option-group {
             display: flex;
             justify-content: center;
             gap: 30px;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;          /* 默认允许换行，长选项自动换行 */
             width: 100%;
             max-width: 900px;
         }
@@ -211,7 +213,7 @@
             border-radius: 60px;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
-            flex: 1 1 0;
+            flex: 1 1 auto;           /* 自适应宽度 */
             box-shadow: 0 8px 20px rgba(0,0,0,0.12);
             background: linear-gradient(135deg, #42a5f5, #1e88e5);
             color: white;
@@ -219,11 +221,31 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            white-space: nowrap;
+            white-space: nowrap;      /* 默认不换行 */
             line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;  /* 超长截断显示省略号（但下面会允许换行） */
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
+
+        /* ===== 长选项专用：纵向排列，文字换行 ===== */
+        .option-group.vertical {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+        .option-group.vertical button {
+            width: 100%;
+            flex: none;
+            min-width: unset;
+            white-space: normal;      /* 允许换行 */
+            word-break: break-word;
+            padding: 16px 24px;
+            text-align: center;
+        }
+
+        /* ===== 结果视图 ===== */
         .result-view {
             display: none;
             flex-direction: column;
@@ -259,6 +281,8 @@
         }
         .btn-next:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(67, 160, 71, 0.55); }
         .btn-next:active { transform: scale(0.94); }
+
+        /* ===== 手机适配（保持纵向） ===== */
         @media (max-width: 480px) {
             .content { padding: 16px 18px; gap: 16px; }
             .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
@@ -272,8 +296,8 @@
             .modal-box { width: 98vw; height: 92vh; padding: 24px 16px; border-radius: 20px; }
             .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
             .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
-            .option-group { flex-wrap: wrap; gap: 16px; flex-direction: column; align-items: center; }
-            .option-group button { width: 100%; flex: none; padding: 14px 20px; font-size: 1.6rem; min-width: unset; display: flex; justify-content: center; align-items: center; }
+            .option-group { flex-direction: column; align-items: stretch; gap: 16px; }
+            .option-group button { width: 100%; flex: none; padding: 14px 20px; font-size: 1.6rem; min-width: unset; white-space: normal; word-break: break-word; text-align: center; }
             .result-view .result-message { font-size: 2.0rem; }
             .btn-next { padding: 14px 40px; font-size: 1.6rem; }
         }
@@ -416,7 +440,6 @@
                     }
                 }
             },
-            // ===== 第九题 =====
             {
                 question: "下列选项中关于Beef描述错误的是",
                 options: [
@@ -470,13 +493,29 @@
             return copy;
         }
 
-        // ===== 渲染当前题目 =====
+        // ===== 渲染当前题目（动态添加纵向类） =====
         function renderQuestion() {
             const q = currentQuestions[currentQuestionIndex];
             questionText.textContent = q.question;
             const shuffledOptions = shuffleArray(q.options);
             console.log('打乱后的选项顺序:', shuffledOptions);
+
+            // 清空选项组
             optionGroup.innerHTML = '';
+
+            // 判断是否需要纵向排列：检测选项最大长度（中文字符算一个）
+            let maxLen = 0;
+            shuffledOptions.forEach(opt => {
+                if (opt.length > maxLen) maxLen = opt.length;
+            });
+            // 若最大长度超过 12 个字符，添加 'vertical' 类，否则移除
+            if (maxLen > 12) {
+                optionGroup.classList.add('vertical');
+            } else {
+                optionGroup.classList.remove('vertical');
+            }
+
+            // 生成按钮
             shuffledOptions.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
@@ -484,6 +523,7 @@
                 btn.textContent = opt;
                 optionGroup.appendChild(btn);
             });
+
             resultView.classList.remove('active');
             document.getElementById('questionView').style.display = 'block';
         }
