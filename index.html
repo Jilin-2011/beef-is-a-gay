@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>红桃8 · 八重测验</title>
+    <title>红桃8 · 九重测验</title>
     <style>
         /* 样式与之前完全相同（略作精简） */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -333,7 +333,7 @@
             }
         })();
 
-        // ===== 八题数据（原始顺序） =====
+        // ===== 九题数据（原始顺序） =====
         const baseQuestions = [
             {
                 question: "Beef 的座号是：",
@@ -400,7 +400,6 @@
                     return { message: '回答错误', type: 'wrong', points: 0 };
                 }
             },
-            // ===== 第八题 =====
             {
                 question: "红桃8（♥8）的含义是",
                 options: [
@@ -414,6 +413,25 @@
                         return { message: '回答正确', type: 'correct', points: 15 };
                     } else {
                         return { message: '对Beef的基础认知不足，得-8.33分', type: 'info', points: -8.33 };
+                    }
+                }
+            },
+            // ===== 第九题 =====
+            {
+                question: "下列选项中关于Beef描述错误的是",
+                options: [
+                    "Gay(Beef)是光滑的",
+                    "Beef与Josh同桌超过1周（5天）",
+                    "Beef成为Gay始于八年级上学期",
+                    "Beef相信并承认自己是一个Gay"
+                ],
+                handleOption: function(value) {
+                    if (value === "Beef成为Gay始于八年级上学期") {
+                        return { message: '回答正确', type: 'correct', points: 18 };
+                    } else if (value === "Beef与Josh同桌超过1周（5天）") {
+                        return { message: '回答错误，共两次，合计超过1周', type: 'info', points: 0 };
+                    } else {
+                        return { message: '回答错误', type: 'wrong', points: 0 };
                     }
                 }
             }
@@ -438,7 +456,7 @@
             if (Number.isInteger(displayScore)) {
                 scoreDisplay.textContent = `🏆 得分: ${displayScore}`;
             } else {
-                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)}`; // 显示两位小数
+                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)}`;
             }
         }
 
