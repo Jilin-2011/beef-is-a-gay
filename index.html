@@ -195,25 +195,23 @@
             text-align: center;
         }
 
-        /* ===== 选项组：默认横向，允许换行 ===== */
+        /* ===== 选项组默认样式 ===== */
         .option-group {
             display: flex;
             justify-content: center;
             gap: 30px;
-            flex-wrap: wrap;          /* 默认允许换行，长选项自动换行 */
+            flex-wrap: wrap;
             width: 100%;
             max-width: 900px;
         }
         .option-group button {
-            padding: 16px 30px;
-            min-width: 150px;
+            padding: 16px 20px;
             font-size: clamp(1.6rem, 4vmin, 2.6rem);
             font-weight: bold;
             border: none;
             border-radius: 60px;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
-            flex: 1 1 auto;           /* 自适应宽度 */
             box-shadow: 0 8px 20px rgba(0,0,0,0.12);
             background: linear-gradient(135deg, #42a5f5, #1e88e5);
             color: white;
@@ -221,28 +219,83 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            white-space: nowrap;      /* 默认不换行 */
+            white-space: nowrap;
             line-height: 1.2;
-            overflow: hidden;
-            text-overflow: ellipsis;  /* 超长截断显示省略号（但下面会允许换行） */
+            flex: 1 1 auto;
+            min-width: 60px;
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
 
-        /* ===== 长选项专用：纵向排列，文字换行 ===== */
-        .option-group.vertical {
+        /* ===== 布局模式 ===== */
+
+        /* 模式1：一行四个（短选项） */
+        .option-group.four-col {
+            flex-wrap: nowrap;
+            gap: 20px;
+        }
+        .option-group.four-col button {
+            flex: 1 1 0;
+            white-space: nowrap;
+        }
+
+        /* 模式2：一行两个（中等选项） */
+        .option-group.two-col {
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .option-group.two-col button {
+            flex: 0 0 calc(50% - 10px);
+            white-space: normal;      /* 允许换行，但一般中等长度正好一行 */
+            word-break: break-word;
+        }
+
+        /* 模式3：一行一个（长选项） */
+        .option-group.one-col {
             flex-direction: column;
             align-items: stretch;
             gap: 16px;
         }
-        .option-group.vertical button {
+        .option-group.one-col button {
             width: 100%;
             flex: none;
-            min-width: unset;
-            white-space: normal;      /* 允许换行 */
+            white-space: normal;
             word-break: break-word;
             padding: 16px 24px;
-            text-align: center;
+        }
+
+        /* ===== 手机适配（始终纵向） ===== */
+        @media (max-width: 480px) {
+            .option-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+            .option-group button {
+                width: 100%;
+                flex: none;
+                white-space: normal;
+                word-break: break-word;
+                padding: 14px 20px;
+                font-size: 1.6rem;
+                min-width: unset;
+            }
+            /* 移除所有行列类，因为手机上一列显示 */
+            .option-group.four-col,
+            .option-group.two-col,
+            .option-group.one-col {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+            .option-group.four-col button,
+            .option-group.two-col button,
+            .option-group.one-col button {
+                width: 100%;
+                flex: none;
+                white-space: normal;
+                word-break: break-word;
+            }
         }
 
         /* ===== 结果视图 ===== */
@@ -281,26 +334,6 @@
         }
         .btn-next:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(67, 160, 71, 0.55); }
         .btn-next:active { transform: scale(0.94); }
-
-        /* ===== 手机适配（保持纵向） ===== */
-        @media (max-width: 480px) {
-            .content { padding: 16px 18px; gap: 16px; }
-            .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
-            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; }
-            .watermark { gap: 12px 20px; font-size: clamp(1.6rem, 5vmin, 3.2rem); transform: rotate(-5deg) scale(1.1); }
-            .hearts-container { padding: 0% 6%; gap: 1.0%; }
-            .heart-row span { font-size: clamp(3.0rem, 13vmin, 6.5rem); }
-            .corner .number { font-size: clamp(2.0rem, 5.5vmin, 3.6rem); }
-            .corner .suit { font-size: clamp(1.6rem, 4.5vmin, 3.0rem); }
-            .heart-row.two { gap: 15%; }
-            .modal-box { width: 98vw; height: 92vh; padding: 24px 16px; border-radius: 20px; }
-            .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
-            .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
-            .option-group { flex-direction: column; align-items: stretch; gap: 16px; }
-            .option-group button { width: 100%; flex: none; padding: 14px 20px; font-size: 1.6rem; min-width: unset; white-space: normal; word-break: break-word; text-align: center; }
-            .result-view .result-message { font-size: 2.0rem; }
-            .btn-next { padding: 14px 40px; font-size: 1.6rem; }
-        }
     </style>
 </head>
 <body>
@@ -493,29 +526,33 @@
             return copy;
         }
 
-        // ===== 渲染当前题目（动态添加纵向类） =====
+        // ===== 渲染当前题目（动态设置布局模式） =====
         function renderQuestion() {
             const q = currentQuestions[currentQuestionIndex];
             questionText.textContent = q.question;
             const shuffledOptions = shuffleArray(q.options);
             console.log('打乱后的选项顺序:', shuffledOptions);
 
-            // 清空选项组
-            optionGroup.innerHTML = '';
-
-            // 判断是否需要纵向排列：检测选项最大长度（中文字符算一个）
+            // 计算选项最大字符长度（中文字符算1个）
             let maxLen = 0;
             shuffledOptions.forEach(opt => {
                 if (opt.length > maxLen) maxLen = opt.length;
             });
-            // 若最大长度超过 12 个字符，添加 'vertical' 类，否则移除
-            if (maxLen > 12) {
-                optionGroup.classList.add('vertical');
+
+            // 清除之前的类
+            optionGroup.classList.remove('four-col', 'two-col', 'one-col');
+
+            // 根据最大长度设置布局模式
+            if (maxLen <= 4) {
+                optionGroup.classList.add('four-col');   // 一行四个
+            } else if (maxLen <= 10) {
+                optionGroup.classList.add('two-col');    // 一行两个
             } else {
-                optionGroup.classList.remove('vertical');
+                optionGroup.classList.add('one-col');     // 一行一个
             }
 
             // 生成按钮
+            optionGroup.innerHTML = '';
             shuffledOptions.forEach(opt => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
