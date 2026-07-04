@@ -195,17 +195,32 @@
             text-align: center;
         }
 
-        /* ===== 选项组默认样式 ===== */
+        /* ===== 选项组使用 Grid 布局 ===== */
         .option-group {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
+            display: grid;
+            gap: 20px;
             width: 100%;
             max-width: 900px;
+            margin: 0 auto;
         }
+
+        /* 模式1：四列（短选项） */
+        .option-group.four-col {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* 模式2：两列（中等选项） */
+        .option-group.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* 模式3：一列（长选项） */
+        .option-group.one-col {
+            grid-template-columns: 1fr;
+        }
+
         .option-group button {
-            padding: 16px 20px;
+            padding: 16px 12px;
             font-size: clamp(1.6rem, 4vmin, 2.6rem);
             font-weight: bold;
             border: none;
@@ -219,82 +234,24 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            white-space: nowrap;
+            white-space: normal;      /* 允许换行 */
+            word-break: break-word;
             line-height: 1.2;
-            flex: 1 1 auto;
-            min-width: 60px;
+            min-height: 60px;         /* 保证一定高度 */
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
 
-        /* ===== 布局模式 ===== */
-
-        /* 模式1：一行四个（短选项） */
-        .option-group.four-col {
-            flex-wrap: nowrap;
-            gap: 20px;
-        }
-        .option-group.four-col button {
-            flex: 1 1 0;
-            white-space: nowrap;
-        }
-
-        /* 模式2：一行两个（中等选项） */
-        .option-group.two-col {
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .option-group.two-col button {
-            flex: 0 0 calc(50% - 10px);
-            white-space: normal;      /* 允许换行，但一般中等长度正好一行 */
-            word-break: break-word;
-        }
-
-        /* 模式3：一行一个（长选项） */
-        .option-group.one-col {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 16px;
-        }
-        .option-group.one-col button {
-            width: 100%;
-            flex: none;
-            white-space: normal;
-            word-break: break-word;
-            padding: 16px 24px;
-        }
-
-        /* ===== 手机适配（始终纵向） ===== */
+        /* ===== 手机适配（无论哪种模式都变成一列） ===== */
         @media (max-width: 480px) {
             .option-group {
-                flex-direction: column;
-                align-items: stretch;
+                grid-template-columns: 1fr !important;
                 gap: 16px;
             }
             .option-group button {
-                width: 100%;
-                flex: none;
-                white-space: normal;
-                word-break: break-word;
                 padding: 14px 20px;
                 font-size: 1.6rem;
-                min-width: unset;
-            }
-            /* 移除所有行列类，因为手机上一列显示 */
-            .option-group.four-col,
-            .option-group.two-col,
-            .option-group.one-col {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 16px;
-            }
-            .option-group.four-col button,
-            .option-group.two-col button,
-            .option-group.one-col button {
-                width: 100%;
-                flex: none;
-                white-space: normal;
-                word-break: break-word;
+                min-height: 50px;
             }
         }
 
@@ -334,6 +291,16 @@
         }
         .btn-next:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(67, 160, 71, 0.55); }
         .btn-next:active { transform: scale(0.94); }
+
+        /* ===== 针对超小屏（手表）额外优化 ===== */
+        @media (max-width: 300px) {
+            .modal-box { padding: 16px 12px; }
+            .question-view h2 { font-size: 1.4rem; margin: 10px 0 15px 0; }
+            .option-group button { font-size: 1.2rem; padding: 10px 8px; min-height: 40px; }
+            .score-display { font-size: 1.0rem; padding: 4px 10px; }
+            .btn-next { padding: 12px 24px; font-size: 1.2rem; }
+            .result-view .result-message { font-size: 1.6rem; }
+        }
     </style>
 </head>
 <body>
@@ -633,4 +600,3 @@
 
 </body>
 </html>
-// ???
