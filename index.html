@@ -104,8 +104,7 @@
             gap: 2px;
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(6px);
-            /* ===== 增大顶部和底部内边距 ===== */
-            padding: 26px 28px 30px 28px;   /* 上下增加 */
+            padding: 26px 28px 30px 28px;
             border-radius: 16px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
             border: 2px solid rgba(255, 255, 255, 0.5);
@@ -143,8 +142,7 @@
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             letter-spacing: 3px;
-            /* ===== 增大顶部边距，使按钮下移 ===== */
-            margin-top: 20px;               /* 从8px增加到20px */
+            margin-top: 20px;
         }
         .btn-start:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(211, 47, 47, 0.55); }
         .btn-start:active { transform: scale(0.94); }
@@ -388,7 +386,7 @@
 
         /* ===== 手机适配 ===== */
         @media (max-width: 480px) {
-            .content { padding: 22px 18px 24px 18px; }  /* 手机也增加上下内边距 */
+            .content { padding: 22px 18px 24px 18px; }
             .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
             .subtitle { font-size: 0.8rem; margin-top: -4px; margin-bottom: 0; }
             .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; margin-top: 16px; }
@@ -703,37 +701,45 @@
             return copy;
         }
 
-        // ===== 计算等级 =====
+        // ===== 计算等级（按新规则） =====
         function getGrade(s) {
-            if (s >= 110 && s <= 120) return 'A+';
-            else if (s >= 100 && s < 110) return 'A';
-            else if (s >= 80 && s < 100) return 'A-';
-            else if (s >= 70 && s < 80) return 'B+';
-            else if (s >= 60 && s < 70) return 'B';
-            else if (s >= 50 && s < 60) return 'C';
-            else if (s >= 40 && s < 50) return 'D';
-            else if (s >= 30 && s < 40) return 'E';
-            else if (s >= 21 && s < 30) return 'F';
-            else if (s === 20) return 'G';
-            else if (s === 19) return 'H';
-            else if (s === 18) return 'I';
-            else if (s === 17) return 'J';
-            else if (s === 16) return 'K';
-            else if (s === 15) return 'L';
-            else if (s === 14) return 'M';
-            else if (s === 13) return 'N';
-            else if (s === 12) return 'O';
-            else if (s === 11) return 'P';
-            else if (s === 10) return 'Q';
-            else if (s === 9) return 'R';
-            else if (s === 8) return 'S';
-            else if (s === 7) return 'T';
-            else if (s === 6) return 'U';
-            else if (s === 5) return 'V';
-            else if (s >= 0 && s < 5) return 'W';
-            else if (s >= -10 && s < 0) return 'X';
-            else if (s >= -20 && s < -10) return 'Y';
-            else if (s < -20) return 'Z';
+            // 精确等于 8 或 -8 才返回 S
+            if (s === 8 || s === -8) return 'S';
+            // 向下取整
+            let floor = Math.floor(s);
+            // 特殊调整：如果向下取整后为 8 或 -8，但原分数不等于精确值，则改为相邻等级
+            if (floor === 8) floor = 7;      // 8.1→7
+            if (floor === -8) floor = -7;    // -7.9→-7
+            // 根据调整后的整数（floor）判断等级
+            if (floor >= 110 && floor <= 120) return 'A+';
+            else if (floor >= 100 && floor < 110) return 'A';
+            else if (floor >= 80 && floor < 100) return 'A-';
+            else if (floor >= 70 && floor < 80) return 'B+';
+            else if (floor >= 60 && floor < 70) return 'B';
+            else if (floor >= 50 && floor < 60) return 'C';
+            else if (floor >= 40 && floor < 50) return 'D';
+            else if (floor >= 30 && floor < 40) return 'E';
+            else if (floor >= 21 && floor < 30) return 'F';
+            else if (floor === 20) return 'G';
+            else if (floor === 19) return 'H';
+            else if (floor === 18) return 'I';
+            else if (floor === 17) return 'J';
+            else if (floor === 16) return 'K';
+            else if (floor === 15) return 'L';
+            else if (floor === 14) return 'M';
+            else if (floor === 13) return 'N';
+            else if (floor === 12) return 'O';
+            else if (floor === 11) return 'P';
+            else if (floor === 10) return 'Q';
+            else if (floor === 9) return 'R';
+            else if (floor === 8) return 'S'; // 不会触发，因为已调整
+            else if (floor === 7) return 'T';
+            else if (floor === 6) return 'U';
+            else if (floor === 5) return 'V';
+            else if (floor >= 0 && floor < 5) return 'W';
+            else if (floor >= -10 && floor < 0) return 'X';
+            else if (floor >= -20 && floor < -10) return 'Y';
+            else if (floor < -20) return 'Z';
             else return '未知';
         }
 
