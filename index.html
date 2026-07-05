@@ -195,20 +195,16 @@
             text-align: center;
         }
 
-        /* ===== 选项组默认：flex 自适应（短选项） ===== */
+        /* ===== 选项组基础样式（按钮共用） ===== */
         .option-group {
             display: flex;
-            flex-wrap: wrap;
             gap: 20px;
             width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            justify-content: center;
         }
         .option-group button {
-            flex: 0 1 auto;
-            white-space: nowrap;
-            padding: 16px 30px;
+            padding: 16px 12px;
             font-size: clamp(1.6rem, 4vmin, 2.6rem);
             font-weight: bold;
             border: none;
@@ -224,9 +220,22 @@
             text-align: center;
             line-height: 1.2;
             min-height: 60px;
+            flex: 1 1 0;        /* 默认均分，但会被子类覆盖 */
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
+
+        /* ===== 短选项：四列 Grid，等宽 ===== */
+        .option-group.short-option {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .option-group.short-option button {
+            flex: unset;
+            white-space: nowrap;
+            padding: 16px 12px;
+        }
 
         /* ===== 中等选项：两列 Grid ===== */
         .option-group.two-col {
@@ -239,7 +248,6 @@
             white-space: normal;
             word-break: break-word;
             padding: 16px 12px;
-            min-height: 60px;
         }
 
         /* ===== 长选项：一列 Grid ===== */
@@ -253,18 +261,6 @@
             white-space: normal;
             word-break: break-word;
             padding: 16px 24px;
-            min-height: 60px;
-        }
-
-        /* ===== 短选项：强制一行，不换行 ===== */
-        .option-group.short-option {
-            flex-wrap: nowrap;
-            gap: 20px;
-        }
-        .option-group.short-option button {
-            flex: 0 1 auto;
-            white-space: nowrap;
-            padding: 16px 30px;
         }
 
         /* ===== 手机适配（所有模式强制一列） ===== */
@@ -547,11 +543,11 @@
 
             // 根据最大长度设置布局模式
             if (maxLen <= 4) {
-                optionGroup.classList.add('short-option');   // 一行自适应
+                optionGroup.classList.add('short-option');   // 四列等宽 Grid
             } else if (maxLen <= 10) {
-                optionGroup.classList.add('two-col');        // 两列Grid
+                optionGroup.classList.add('two-col');        // 两列 Grid
             } else {
-                optionGroup.classList.add('one-col');        // 一列Grid
+                optionGroup.classList.add('one-col');        // 一列 Grid
             }
 
             // 生成按钮
