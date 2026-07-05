@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式（与之前完全相同） ===== */
+        /* ===== 基础样式 ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -101,7 +101,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: 8px;  /* 减小标题与小字之间的间距 */
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(6px);
             padding: 20px 28px;
@@ -121,6 +121,13 @@
             white-space: nowrap;
         }
         .content h1 .highlight { color: #d32f2f; }
+        /* 新增小字样式 */
+        .subtitle {
+            font-size: clamp(0.9rem, 2vmin, 1.2rem);
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-top: -4px;
+        }
         .btn-start {
             padding: 12px 40px;
             font-size: clamp(1.1rem, 3.0vmin, 1.8rem);
@@ -133,6 +140,7 @@
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             letter-spacing: 3px;
+            margin-top: 4px;  /* 与标题区域拉开距离 */
         }
         .btn-start:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(211, 47, 47, 0.55); }
         .btn-start:active { transform: scale(0.94); }
@@ -249,8 +257,8 @@
         }
         .option-group.short-option button {
             flex: 0 0 auto;
-            min-width: 3em;          /* 保持基本宽度一致，同时容纳内边距 */
-            padding: 16px 20px;      /* 左右内边距增加到20px，不再紧贴 */
+            min-width: 3em;
+            padding: 16px 20px;
             white-space: nowrap;
             text-align: center;
         }
@@ -285,6 +293,19 @@
 
         /* ===== 手机适配 ===== */
         @media (max-width: 480px) {
+            .content { gap: 6px; padding: 16px 18px; }
+            .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
+            .subtitle { font-size: 0.8rem; }
+            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; }
+            .watermark { gap: 12px 20px; font-size: clamp(1.6rem, 5vmin, 3.2rem); transform: rotate(-5deg) scale(1.1); }
+            .hearts-container { padding: 0% 6%; gap: 1.0%; }
+            .heart-row span { font-size: clamp(3.0rem, 13vmin, 6.5rem); }
+            .corner .number { font-size: clamp(2.0rem, 5.5vmin, 3.6rem); }
+            .corner .suit { font-size: clamp(1.6rem, 4.5vmin, 3.0rem); }
+            .heart-row.two { gap: 15%; }
+            .modal-box { width: 98vw; height: 92vh; padding: 24px 16px; border-radius: 20px; }
+            .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
+            .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
             .option-group,
             .option-group.two-option,
             .option-group.short-option,
@@ -382,6 +403,8 @@
 
         <div class="content" id="contentBox">
             <h1><span class="highlight">Beef</span> is a gay</h1>
+            <!-- 新增小字 -->
+            <div class="subtitle">测测你对Beef了解多少</div>
             <button class="btn-start" id="startBtn">Start</button>
         </div>
 
@@ -390,7 +413,7 @@
     <!-- ===== 全屏模态框 ===== -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-box">
-            <div class="score-display" id="scoreDisplay">🏆 得分: 0</div>
+            <div class="score-display" id="scoreDisplay">🏆 得分: 0 / 120</div>
             <div class="question-view" id="questionView">
                 <h2 id="questionText">Beef 的座号是：</h2>
                 <div class="option-group" id="optionGroup"></div>
@@ -571,9 +594,9 @@
         function updateScore() {
             let displayScore = score;
             if (Number.isInteger(displayScore)) {
-                scoreDisplay.textContent = `🏆 得分: ${displayScore}`;
+                scoreDisplay.textContent = `🏆 得分: ${displayScore} / 120`;
             } else {
-                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)}`;
+                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)} / 120`;
             }
         }
 
@@ -634,7 +657,7 @@
                 renderQuestion();
             } else {
                 hideModal();
-                alert('🎉 所有题目已完成！你的总分是 ' + (Number.isInteger(score) ? score : score.toFixed(2)) + ' 分');
+                alert('🎉 所有题目已完成！你的总分是 ' + (Number.isInteger(score) ? score : score.toFixed(2)) + ' / 120 分');
                 currentQuestionIndex = 0;
             }
         }
