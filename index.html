@@ -10,7 +10,7 @@
         body {
             min-height: 100vh;
             display: flex;
-            justify-content: center;//
+            justify-content: center;
             align-items: center;
             background: #1a472a;
             font-family: 'Arial', 'Helvetica', sans-serif;
@@ -240,20 +240,19 @@
             white-space: nowrap;
         }
 
-        /* ===== 短选项（≤4字符）：四列等宽Grid ===== */
+        /* ===== 短选项（≤4字符）：Flex一行，自适应宽度，有最小宽度 ===== */
         .option-group.short-option {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            display: flex;
+            flex-wrap: nowrap;          /* 强制一行 */
             gap: 20px;
-            flex-wrap: unset;  /* 取消flex */
+            justify-content: center;
         }
         .option-group.short-option button {
-            flex: unset;
-            width: 100%;
-            padding: 16px 12px;   /* 足够的内边距，文字居中 */
+            flex: 0 1 auto;            /* 自适应宽度 */
+            min-width: 70px;           /* 保证至少显示两位数字 */
+            padding: 16px 24px;        /* 足够内边距 */
             white-space: nowrap;
             text-align: center;
-            min-height: 60px;
         }
 
         /* ===== 中等选项（5~10字符）：两列Grid等宽 ===== */
@@ -310,6 +309,7 @@
                 padding: 14px 20px !important;
                 min-height: 50px !important;
                 text-align: center !important;
+                min-width: unset !important;
             }
         }
 
