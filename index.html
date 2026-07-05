@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>红桃8 · 九重测验</title>
+    <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式 ===== */
+        /* ===== 基础样式（与之前完全相同） ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
             display: flex;
-            justify-content: center;//
+            justify-content: center;
             align-items: center;
             background: #1a472a;
             font-family: 'Arial', 'Helvetica', sans-serif;
@@ -240,17 +240,17 @@
             white-space: nowrap;
         }
 
-        /* ===== 短选项（≤4字符）：Flex一行，自适应宽度，有最小宽度 ===== */
+        /* ===== 短选项（≤4字符）：统一宽度为2个汉字宽度 ===== */
         .option-group.short-option {
             display: flex;
-            flex-wrap: nowrap;          /* 强制一行 */
+            flex-wrap: nowrap;
             gap: 20px;
             justify-content: center;
         }
         .option-group.short-option button {
-            flex: 0 1 auto;            /* 自适应宽度 */
-            min-width: 70px;           /* 保证至少显示两位数字 */
-            padding: 16px 24px;        /* 足够内边距 */
+            flex: 0 0 auto;
+            min-width: 2.8em;
+            padding: 16px 8px;
             white-space: nowrap;
             text-align: center;
         }
@@ -283,7 +283,7 @@
             width: 100%;
         }
 
-        /* ===== 手机适配（所有模式强制一列） ===== */
+        /* ===== 手机适配 ===== */
         @media (max-width: 480px) {
             .option-group,
             .option-group.two-option,
@@ -415,7 +415,7 @@
             }
         })();
 
-        // ===== 九题数据 =====
+        // ===== 十二题数据（原始顺序） =====
         const baseQuestions = [
             {
                 question: "Beef 的座号是：",
@@ -485,13 +485,13 @@
             {
                 question: "红桃8（♥8）的含义是",
                 options: [
-                    "红桃♥：喜欢；8：Josh。红桃8（♥8）：喜欢Josh",
-                    "红桃8（♥8）英文Heart Eight，HE：他，代指Josh。",
+                    "红桃♥指喜欢，8指Josh。红桃8（♥8）指喜欢Josh",
+                    "红桃8（♥8）英文Heart Eight，首字母HE，代指Josh。",
                     "Beef打牌时拿到4个8误把红桃8（♥8）当单牌打出去了",
                     "红桃8（♥8）是Josh最喜欢的牌"
                 ],
                 handleOption: function(value) {
-                    if (value === "红桃♥：喜欢；8：Josh。红桃8（♥8）：喜欢Josh") {
+                    if (value === "红桃♥指喜欢，8指Josh。红桃8（♥8）指喜欢Josh") {
                         return { message: '回答正确', type: 'correct', points: 15 };
                     } else {
                         return { message: '对Beef的基础认知不足，得-8.33分', type: 'info', points: -8.33 };
@@ -514,6 +514,44 @@
                     } else {
                         return { message: '回答错误', type: 'wrong', points: 0 };
                     }
+                }
+            },
+            {
+                question: "正确选出Beef的命脉并简述原因",
+                options: [
+                    "包子。因为Beef每天早上需要吃包子",
+                    "豆浆。因为Beef每天中午都要喝豆浆",
+                    "果之茶。因为Beef对瓶盖的向往",
+                    "政治课。因为Beef喜欢听吴老师讲课"
+                ],
+                handleOption: function(value) {
+                    if (value === "包子。因为Beef每天早上需要吃包子") {
+                        return { message: '回答正确', type: 'correct', points: 15 };
+                    } else if (value === "果之茶。因为Beef对瓶盖的向往") {
+                        return { message: '不符合题意', type: 'info', points: 3 };
+                    } else if (value === "政治课。因为Beef喜欢听吴老师讲课") {
+                        return { message: '那很政治课了', type: 'info', points: -5 };
+                    } else {
+                        return { message: '回答错误', type: 'wrong', points: 0 };
+                    }
+                }
+            },
+            // ===== 第11题（分数上调至9分） =====
+            {
+                question: "Beef的星座是",
+                options: ["白羊座", "金牛座", "水瓶座", "双子座"],
+                handleOption: function(value) {
+                    if (value === "水瓶座") return { message: '回答正确', type: 'correct', points: 9 };
+                    return { message: '回答错误', type: 'wrong', points: 0 };
+                }
+            },
+            // ===== 第12题（新增） =====
+            {
+                question: "Beef什么时候定居汕头市",
+                options: ["2018.9", "2019.2", "2020.9", "2012.2"],
+                handleOption: function(value) {
+                    if (value === "2019.2") return { message: '回答正确', type: 'correct', points: 10 };
+                    return { message: '回答错误', type: 'wrong', points: 0 };
                 }
             }
         ];
