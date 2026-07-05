@@ -206,7 +206,7 @@
             flex-wrap: wrap;
         }
         .option-group button {
-            padding: 16px 30px;           /* 默认内边距较大 */
+            padding: 16px 30px;
             font-size: clamp(1.6rem, 4vmin, 2.6rem);
             font-weight: bold;
             border: none;
@@ -222,16 +222,17 @@
             text-align: center;
             line-height: 1.2;
             min-height: 60px;
-            flex: 0 1 auto;               /* 自适应宽度 */
+            flex: 0 1 auto;
             white-space: nowrap;
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
 
-        /* ===== 两种选项：flex居中，按钮自适应 ===== */
+        /* ===== 两种选项：居中，不换行 ===== */
         .option-group.two-option {
             justify-content: center;
             gap: 30px;
+            flex-wrap: nowrap;          /* 强制不换行 */
         }
         .option-group.two-option button {
             flex: 0 1 auto;
@@ -239,14 +240,15 @@
             white-space: nowrap;
         }
 
-        /* ===== 短选项（≤4字符）：flex一行，自适应宽度，大内边距 ===== */
+        /* ===== 短选项（≤4字符）：一行居中，不换行 ===== */
         .option-group.short-option {
             justify-content: center;
             gap: 20px;
+            flex-wrap: nowrap;           /* 强制不换行 */
         }
         .option-group.short-option button {
             flex: 0 1 auto;
-            padding: 16px 35px;
+            padding: 16px 25px;          /* 稍小内边距，确保四个在一行 */
             white-space: nowrap;
         }
 
@@ -290,6 +292,7 @@
                 align-items: stretch !important;
                 gap: 16px !important;
                 justify-content: stretch !important;
+                flex-wrap: wrap !important;   /* 允许换行（纵向） */
             }
             .option-group button,
             .option-group.two-option button,
@@ -549,15 +552,12 @@
             const shuffledOptions = shuffleArray(q.options);
             console.log('打乱后的选项顺序:', shuffledOptions);
 
-            // 统计最大长度和选项数量
             let maxLen = 0;
             shuffledOptions.forEach(opt => { if (opt.length > maxLen) maxLen = opt.length; });
             const count = shuffledOptions.length;
 
-            // 清除所有类
             optionGroup.classList.remove('two-option', 'short-option', 'two-col', 'one-col');
 
-            // 根据条件和数量设置类
             if (count === 2) {
                 optionGroup.classList.add('two-option');
             } else if (maxLen <= 4) {
@@ -568,7 +568,6 @@
                 optionGroup.classList.add('one-col');
             }
 
-            // 生成按钮
             optionGroup.innerHTML = '';
             shuffledOptions.forEach(opt => {
                 const btn = document.createElement('button');
@@ -639,7 +638,6 @@
             }
         });
 
-        // 初始准备
         currentQuestions = [...baseQuestions];
         renderQuestion();
     </script>
