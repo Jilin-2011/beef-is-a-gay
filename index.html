@@ -104,7 +104,8 @@
             gap: 2px;
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(6px);
-            padding: 20px 28px;
+            /* ===== 增大顶部和底部内边距 ===== */
+            padding: 26px 28px 30px 28px;   /* 上下增加 */
             border-radius: 16px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
             border: 2px solid rgba(255, 255, 255, 0.5);
@@ -142,7 +143,8 @@
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             letter-spacing: 3px;
-            margin-top: 8px;
+            /* ===== 增大顶部边距，使按钮下移 ===== */
+            margin-top: 20px;               /* 从8px增加到20px */
         }
         .btn-start:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(211, 47, 47, 0.55); }
         .btn-start:active { transform: scale(0.94); }
@@ -342,25 +344,21 @@
             gap: 12px;
         }
         .final-result-view.active { display: flex; }
-        /* 这行字正常大小 */
         .final-result-view .final-score {
             font-size: clamp(1.6rem, 3vmin, 2.2rem);
             font-weight: 700;
             color: #1a1a1a;
             line-height: 1.4;
         }
-        /* 分数数字特别放大 */
         .final-result-view .final-score span {
             color: #d32f2f;
             font-size: clamp(3.6rem, 10vmin, 7rem);
         }
-        /* 等级文字正常大小 */
         .final-result-view .final-grade {
             font-size: clamp(1.6rem, 3vmin, 2.2rem);
             font-weight: 700;
             color: #2e7d32;
         }
-        /* 等级字母特别放大 */
         .final-result-view .final-grade span {
             font-size: clamp(2.8rem, 7vmin, 4.8rem);
             color: #d32f2f;
@@ -390,10 +388,10 @@
 
         /* ===== 手机适配 ===== */
         @media (max-width: 480px) {
-            .content { gap: 2px; padding: 16px 18px; }
+            .content { padding: 22px 18px 24px 18px; }  /* 手机也增加上下内边距 */
             .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
             .subtitle { font-size: 0.8rem; margin-top: -4px; margin-bottom: 0; }
-            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; margin-top: 6px; }
+            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; margin-top: 16px; }
             .watermark { gap: 12px 20px; font-size: clamp(1.6rem, 5vmin, 3.2rem); transform: rotate(-5deg) scale(1.1); }
             .hearts-container { padding: 0% 6%; gap: 1.0%; }
             .heart-row span { font-size: clamp(3.0rem, 13vmin, 6.5rem); }
@@ -689,7 +687,6 @@
             if (Number.isInteger(displayScore)) {
                 scoreDisplay.textContent = `🏆 得分: ${displayScore} / 120`;
             } else {
-                // 去掉末尾的0
                 let str = displayScore.toFixed(2);
                 str = str.replace(/\.?0+$/, '');
                 scoreDisplay.textContent = `🏆 得分: ${str} / 120`;
@@ -818,12 +815,11 @@
             resultView.classList.remove('active');
             finalResultView.classList.add('active');
             const finalScore = score;
-            // 显示分数时去掉末尾的0
             let displayScore;
             if (Number.isInteger(finalScore)) {
                 displayScore = finalScore;
             } else {
-                displayScore = parseFloat(finalScore.toFixed(2)); // 去掉末尾的0
+                displayScore = parseFloat(finalScore.toFixed(2));
             }
             finalScoreSpan.textContent = displayScore;
             const grade = getGrade(finalScore);
