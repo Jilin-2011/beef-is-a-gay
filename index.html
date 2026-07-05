@@ -348,18 +348,20 @@
             color: #1a1a1a;
             line-height: 1.4;
         }
+        /* 分数数字的颜色将由 JavaScript 控制，此处不设固定颜色 */
         .final-result-view .final-score span {
-            color: #d32f2f;
             font-size: clamp(3.6rem, 10vmin, 7rem);
+            /* color 由 JS 动态设置 */
         }
         .final-result-view .final-grade {
             font-size: clamp(1.6rem, 3vmin, 2.2rem);
             font-weight: 700;
-            color: #2e7d32;
+            color: #1a1a1a;
         }
+        /* 等级字母的颜色将由 JavaScript 控制，此处不设固定颜色 */
         .final-result-view .final-grade span {
             font-size: clamp(2.8rem, 7vmin, 4.8rem);
-            color: #d32f2f;
+            /* color 由 JS 动态设置 */
         }
         .final-comment {
             font-size: clamp(1.2rem, 2.5vmin, 1.8rem);
@@ -701,16 +703,12 @@
             return copy;
         }
 
-        // ===== 计算等级（按新规则） =====
+        // ===== 计算等级 =====
         function getGrade(s) {
-            // 精确等于 8 或 -8 才返回 S
             if (s === 8 || s === -8) return 'S';
-            // 向下取整
             let floor = Math.floor(s);
-            // 特殊调整：如果向下取整后为 8 或 -8，但原分数不等于精确值，则改为相邻等级
-            if (floor === 8) floor = 7;      // 8.1→7
-            if (floor === -8) floor = -7;    // -7.9→-7
-            // 根据调整后的整数（floor）判断等级
+            if (floor === 8) floor = 7;
+            if (floor === -8) floor = -7;
             if (floor >= 110 && floor <= 120) return 'A+';
             else if (floor >= 100 && floor < 110) return 'A';
             else if (floor >= 80 && floor < 100) return 'A-';
@@ -732,7 +730,6 @@
             else if (floor === 11) return 'P';
             else if (floor === 10) return 'Q';
             else if (floor === 9) return 'R';
-            else if (floor === 8) return 'S'; // 不会触发，因为已调整
             else if (floor === 7) return 'T';
             else if (floor === 6) return 'U';
             else if (floor === 5) return 'V';
@@ -743,7 +740,7 @@
             else return '未知';
         }
 
-        // ===== 获取评语（已修改错别字） =====
+        // ===== 获取评语 =====
         function getComment(grade) {
             const specialComments = {
                 'A+': '你对Beef的了解简直跟Beef对Josh的爱一样深！',
@@ -758,7 +755,7 @@
                 'S': '完美！你竟然做到了控分！直接S级！',
                 'X': '你缺乏对Beef的了解，并存在错误了解',
                 'Y': '你缺乏对Beef的了解，并存在错误了解',
-                'Z': '你完全错误的了解Beef，缺乏对Beef的基本认识'   // ← 已修改
+                'Z': '你完全错误的了解Beef，缺乏对Beef的基本认识'
             };
             if (specialComments[grade]) {
                 return specialComments[grade];
@@ -768,6 +765,20 @@
                 return '你还需要增进对Beef的了解';
             }
             return '你对Beef的了解还需加强';
+        }
+
+        // ===== 根据分数获取颜色 =====
+        function getScoreColor(s) {
+            // 规则：s>90 或 s=±8 → 绿色；否则 s>50 → 黄色；否则 s>0 → 橙色；否则红色
+            if (s > 90 || s === 8 || s === -8) {
+                return '#2e7d32';   // 绿色
+            } else if (s > 50) {
+                return '#f9a825';   // 黄色
+            } else if (s > 0) {
+                return '#ef6c00';   // 橙色
+            } else {
+                return '#d32f2f';   // 红色
+            }
         }
 
         // ===== 渲染当前题目 =====
@@ -815,7 +826,7 @@
             resultMessage.className = 'result-message ' + type;
         }
 
-        // ===== 显示最终结果 =====
+        // ===== 显示最终结果（带颜色） =====
         function showFinalResult() {
             document.getElementById('questionView').style.display = 'none';
             resultView.classList.remove('active');
@@ -831,6 +842,11 @@
             const grade = getGrade(finalScore);
             finalGradeSpan.textContent = grade;
             finalCommentSpan.textContent = getComment(grade);
+
+            // 应用颜色
+            const color = getScoreColor(finalScore);
+            finalScoreSpan.style.color = color;
+            finalGradeSpan.style.color = color;
         }
 
         // ===== 下一题 =====
