@@ -232,7 +232,7 @@
         .option-group.two-option {
             justify-content: center;
             gap: 30px;
-            flex-wrap: nowrap;          /* 强制不换行 */
+            flex-wrap: nowrap;
         }
         .option-group.two-option button {
             flex: 0 1 auto;
@@ -240,16 +240,20 @@
             white-space: nowrap;
         }
 
-        /* ===== 短选项（≤4字符）：一行居中，不换行 ===== */
+        /* ===== 短选项（≤4字符）：四列等宽Grid ===== */
         .option-group.short-option {
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            flex-wrap: nowrap;           /* 强制不换行 */
+            flex-wrap: unset;  /* 取消flex */
         }
         .option-group.short-option button {
-            flex: 0 1 auto;
-            padding: 16px 25px;          /* 稍小内边距，确保四个在一行 */
+            flex: unset;
+            width: 100%;
+            padding: 16px 12px;   /* 足够的内边距，文字居中 */
             white-space: nowrap;
+            text-align: center;
+            min-height: 60px;
         }
 
         /* ===== 中等选项（5~10字符）：两列Grid等宽 ===== */
@@ -292,7 +296,7 @@
                 align-items: stretch !important;
                 gap: 16px !important;
                 justify-content: stretch !important;
-                flex-wrap: wrap !important;   /* 允许换行（纵向） */
+                flex-wrap: wrap !important;
             }
             .option-group button,
             .option-group.two-option button,
