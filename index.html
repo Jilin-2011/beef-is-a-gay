@@ -743,7 +743,7 @@
             else return '未知';
         }
 
-        // ===== 获取评语 =====
+        // ===== 获取评语（已修改错别字） =====
         function getComment(grade) {
             const specialComments = {
                 'A+': '你对Beef的了解简直跟Beef对Josh的爱一样深！',
@@ -758,7 +758,7 @@
                 'S': '完美！你竟然做到了控分！直接S级！',
                 'X': '你缺乏对Beef的了解，并存在错误了解',
                 'Y': '你缺乏对Beef的了解，并存在错误了解',
-                'Z': '你完全错误的了解Beef，缺乏的Beef的基本认识'
+                'Z': '你完全错误的了解Beef，缺乏对Beef的基本认识'   // ← 已修改
             };
             if (specialComments[grade]) {
                 return specialComments[grade];
