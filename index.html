@@ -101,7 +101,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;  /* 缩小间距，让子标题更靠近主标题 */
+            gap: 2px;
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(6px);
             padding: 20px 28px;
@@ -122,14 +122,13 @@
             margin-bottom: 0;
         }
         .content h1 .highlight { color: #d32f2f; }
-        /* 小字：黑体、黑色，上移靠近标题 */
         .subtitle {
             font-size: clamp(0.9rem, 2vmin, 1.2rem);
             font-weight: bold;
             color: #000;
             letter-spacing: 0.5px;
-            margin-top: -2px;  /* 上移靠近标题 */
-            margin-bottom: 4px;
+            margin-top: -6px;
+            margin-bottom: 0;
         }
         .btn-start {
             padding: 12px 40px;
@@ -143,7 +142,7 @@
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             letter-spacing: 3px;
-            margin-top: 2px;
+            margin-top: 8px;
         }
         .btn-start:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(211, 47, 47, 0.55); }
         .btn-start:active { transform: scale(0.94); }
@@ -294,7 +293,7 @@
             width: 100%;
         }
 
-        /* ===== 结果视图（单题） ===== */
+        /* ===== 单题结果视图 ===== */
         .result-view {
             display: none;
             flex-direction: column;
@@ -331,7 +330,7 @@
         .btn-next:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(67, 160, 71, 0.55); }
         .btn-next:active { transform: scale(0.94); }
 
-        /* ===== 最终结果视图（全题完成） ===== */
+        /* ===== 最终结果视图 ===== */
         .final-result-view {
             display: none;
             flex-direction: column;
@@ -340,27 +339,38 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            gap: 20px;
+            gap: 12px;
         }
         .final-result-view.active { display: flex; }
+        /* 这行字正常大小 */
         .final-result-view .final-score {
-            font-size: clamp(2.8rem, 8vmin, 5.5rem);
+            font-size: clamp(1.6rem, 3vmin, 2.2rem);
             font-weight: 700;
             color: #1a1a1a;
             line-height: 1.4;
         }
+        /* 分数数字特别放大 */
         .final-result-view .final-score span {
             color: #d32f2f;
             font-size: clamp(3.6rem, 10vmin, 7rem);
         }
+        /* 等级文字正常大小 */
         .final-result-view .final-grade {
-            font-size: clamp(2.0rem, 5vmin, 3.6rem);
+            font-size: clamp(1.6rem, 3vmin, 2.2rem);
             font-weight: 700;
             color: #2e7d32;
         }
+        /* 等级字母特别放大 */
         .final-result-view .final-grade span {
             font-size: clamp(2.8rem, 7vmin, 4.8rem);
             color: #d32f2f;
+        }
+        .final-comment {
+            font-size: clamp(1.2rem, 2.5vmin, 1.8rem);
+            color: #333;
+            margin-top: 6px;
+            line-height: 1.5;
+            max-width: 90%;
         }
         .final-result-view .btn-restart {
             padding: 16px 50px;
@@ -373,7 +383,7 @@
             cursor: pointer;
             box-shadow: 0 8px 20px rgba(67, 160, 71, 0.4);
             transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 10px;
+            margin-top: 6px;
         }
         .final-result-view .btn-restart:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(67, 160, 71, 0.55); }
         .final-result-view .btn-restart:active { transform: scale(0.94); }
@@ -382,8 +392,8 @@
         @media (max-width: 480px) {
             .content { gap: 2px; padding: 16px 18px; }
             .content h1 { white-space: normal; text-align: center; font-size: clamp(1.6rem, 5vmin, 3.0rem); }
-            .subtitle { font-size: 0.8rem; margin-top: -2px; }
-            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; }
+            .subtitle { font-size: 0.8rem; margin-top: -4px; margin-bottom: 0; }
+            .btn-start { font-size: clamp(1.0rem, 2.8vmin, 1.6rem); padding: 10px 28px; margin-top: 6px; }
             .watermark { gap: 12px 20px; font-size: clamp(1.6rem, 5vmin, 3.2rem); transform: rotate(-5deg) scale(1.1); }
             .hearts-container { padding: 0% 6%; gap: 1.0%; }
             .heart-row span { font-size: clamp(3.0rem, 13vmin, 6.5rem); }
@@ -420,16 +430,19 @@
                 min-width: unset !important;
             }
             .final-result-view .final-score {
-                font-size: 2.0rem;
+                font-size: 1.4rem;
             }
             .final-result-view .final-score span {
                 font-size: 2.6rem;
             }
             .final-result-view .final-grade {
-                font-size: 1.6rem;
+                font-size: 1.4rem;
             }
             .final-result-view .final-grade span {
                 font-size: 2.2rem;
+            }
+            .final-comment {
+                font-size: 1.0rem;
             }
             .final-result-view .btn-restart {
                 padding: 14px 30px;
@@ -469,7 +482,7 @@
 
         <div class="content" id="contentBox">
             <h1><span class="highlight">Beef</span> is a gay</h1>
-            <div class="subtitle">测测你对Beef了解多少</div>
+            <div class="subtitle">Beef基础知识小测验，测测你对Beef了解多少</div>
             <button class="btn-start" id="startBtn">Start</button>
         </div>
 
@@ -493,6 +506,7 @@
             <div class="final-result-view" id="finalResultView">
                 <div class="final-score">🎉 所有题目已完成！你的总分是 <span id="finalScore">0</span> / 120 分</div>
                 <div class="final-grade">评分等级：<span id="finalGrade">A+</span></div>
+                <div class="final-comment" id="finalComment"></div>
                 <button class="btn-restart" id="restartBtn">重新开始</button>
             </div>
         </div>
@@ -663,6 +677,7 @@
         const finalResultView = document.getElementById('finalResultView');
         const finalScoreSpan = document.getElementById('finalScore');
         const finalGradeSpan = document.getElementById('finalGrade');
+        const finalCommentSpan = document.getElementById('finalComment');
         const restartBtn = document.getElementById('restartBtn');
         const modalOverlay = document.getElementById('modalOverlay');
         const contentBox = document.getElementById('contentBox');
@@ -674,7 +689,10 @@
             if (Number.isInteger(displayScore)) {
                 scoreDisplay.textContent = `🏆 得分: ${displayScore} / 120`;
             } else {
-                scoreDisplay.textContent = `🏆 得分: ${displayScore.toFixed(2)} / 120`;
+                // 去掉末尾的0
+                let str = displayScore.toFixed(2);
+                str = str.replace(/\.?0+$/, '');
+                scoreDisplay.textContent = `🏆 得分: ${str} / 120`;
             }
         }
 
@@ -690,7 +708,6 @@
 
         // ===== 计算等级 =====
         function getGrade(s) {
-            // 确保 s 是数值
             if (s >= 110 && s <= 120) return 'A+';
             else if (s >= 100 && s < 110) return 'A';
             else if (s >= 80 && s < 100) return 'A-';
@@ -720,7 +737,34 @@
             else if (s >= -10 && s < 0) return 'X';
             else if (s >= -20 && s < -10) return 'Y';
             else if (s < -20) return 'Z';
-            else return '未知'; // 兜底
+            else return '未知';
+        }
+
+        // ===== 获取评语 =====
+        function getComment(grade) {
+            const specialComments = {
+                'A+': '你对Beef的了解简直跟Beef对Josh的爱一样深！',
+                'A': '这是Beef希望Josh对他的了解程度',
+                'A-': '你就是Beef的伯乐！',
+                'B+': '你是系统研究过Beef的',
+                'B': '你对Beef颇有了解',
+                'C': '你对Beef略有了解',
+                'D': '你对Beef略有了解',
+                'E': '你对Beef的了解属于正常人范畴',
+                'F': '你对Beef的了解属于正常人范畴',
+                'S': '完美！你竟然做到了控分！直接S级！',
+                'X': '你缺乏对Beef的了解，并存在错误了解',
+                'Y': '你缺乏对Beef的了解，并存在错误了解',
+                'Z': '你完全错误的了解Beef，缺乏的Beef的基本认识'
+            };
+            if (specialComments[grade]) {
+                return specialComments[grade];
+            }
+            const gToW = ['G','H','I','J','K','L','M','N','O','P','Q','R','T','U','V','W'];
+            if (gToW.includes(grade) && grade !== 'S') {
+                return '你还需要增进对Beef的了解';
+            }
+            return '你对Beef的了解还需加强';
         }
 
         // ===== 渲染当前题目 =====
@@ -755,7 +799,6 @@
                 optionGroup.appendChild(btn);
             });
 
-            // 隐藏最终结果，显示题目视图
             finalResultView.classList.remove('active');
             resultView.classList.remove('active');
             document.getElementById('questionView').style.display = 'block';
@@ -774,10 +817,18 @@
             document.getElementById('questionView').style.display = 'none';
             resultView.classList.remove('active');
             finalResultView.classList.add('active');
-            // 更新分数和等级
             const finalScore = score;
-            finalScoreSpan.textContent = Number.isInteger(finalScore) ? finalScore : finalScore.toFixed(2);
-            finalGradeSpan.textContent = getGrade(finalScore);
+            // 显示分数时去掉末尾的0
+            let displayScore;
+            if (Number.isInteger(finalScore)) {
+                displayScore = finalScore;
+            } else {
+                displayScore = parseFloat(finalScore.toFixed(2)); // 去掉末尾的0
+            }
+            finalScoreSpan.textContent = displayScore;
+            const grade = getGrade(finalScore);
+            finalGradeSpan.textContent = grade;
+            finalCommentSpan.textContent = getComment(grade);
         }
 
         // ===== 下一题 =====
@@ -786,23 +837,19 @@
             if (currentQuestionIndex < currentQuestions.length) {
                 renderQuestion();
             } else {
-                // 所有题目完成，显示最终结果
                 showFinalResult();
             }
         }
 
         // ===== 重新开始 =====
         function resetQuiz() {
-            // 重置状态
             score = 0;
             updateScore();
             currentQuestions = shuffleArray([...baseQuestions]);
             currentQuestionIndex = 0;
-            // 隐藏最终结果，显示题目
             finalResultView.classList.remove('active');
             resultView.classList.remove('active');
             renderQuestion();
-            // 确保模态框打开且内容可见
             modalOverlay.classList.add('active');
             contentBox.classList.add('hidden');
         }
