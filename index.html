@@ -195,16 +195,18 @@
             text-align: center;
         }
 
-        /* ===== 选项组基础样式（按钮共用） ===== */
+        /* ===== 选项组基础样式 ===== */
         .option-group {
             display: flex;
             gap: 20px;
             width: 100%;
             max-width: 900px;
             margin: 0 auto;
+            justify-content: center;
+            flex-wrap: wrap;
         }
         .option-group button {
-            padding: 16px 12px;
+            padding: 16px 30px;           /* 默认内边距较大 */
             font-size: clamp(1.6rem, 4vmin, 2.6rem);
             font-weight: bold;
             border: none;
@@ -220,24 +222,35 @@
             text-align: center;
             line-height: 1.2;
             min-height: 60px;
-            flex: 1 1 0;        /* 默认均分，但会被子类覆盖 */
+            flex: 0 1 auto;               /* 自适应宽度 */
+            white-space: nowrap;
         }
         .option-group button:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(30, 136, 229, 0.5); }
         .option-group button:active { transform: scale(0.94); }
 
-        /* ===== 短选项：四列 Grid，等宽 ===== */
+        /* ===== 两种选项：flex居中，按钮自适应 ===== */
+        .option-group.two-option {
+            justify-content: center;
+            gap: 30px;
+        }
+        .option-group.two-option button {
+            flex: 0 1 auto;
+            padding: 16px 40px;
+            white-space: nowrap;
+        }
+
+        /* ===== 短选项（≤4字符）：flex一行，自适应宽度，大内边距 ===== */
         .option-group.short-option {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            justify-content: center;
             gap: 20px;
         }
         .option-group.short-option button {
-            flex: unset;
+            flex: 0 1 auto;
+            padding: 16px 35px;
             white-space: nowrap;
-            padding: 16px 12px;
         }
 
-        /* ===== 中等选项：两列 Grid ===== */
+        /* ===== 中等选项（5~10字符）：两列Grid等宽 ===== */
         .option-group.two-col {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -248,9 +261,10 @@
             white-space: normal;
             word-break: break-word;
             padding: 16px 12px;
+            width: 100%;
         }
 
-        /* ===== 长选项：一列 Grid ===== */
+        /* ===== 长选项（>10字符）：一列Grid等宽 ===== */
         .option-group.one-col {
             display: grid;
             grid-template-columns: 1fr;
@@ -261,11 +275,13 @@
             white-space: normal;
             word-break: break-word;
             padding: 16px 24px;
+            width: 100%;
         }
 
         /* ===== 手机适配（所有模式强制一列） ===== */
         @media (max-width: 480px) {
             .option-group,
+            .option-group.two-option,
             .option-group.short-option,
             .option-group.two-col,
             .option-group.one-col {
@@ -273,8 +289,10 @@
                 flex-direction: column !important;
                 align-items: stretch !important;
                 gap: 16px !important;
+                justify-content: stretch !important;
             }
             .option-group button,
+            .option-group.two-option button,
             .option-group.short-option button,
             .option-group.two-col button,
             .option-group.one-col button {
@@ -284,6 +302,7 @@
                 word-break: break-word !important;
                 padding: 14px 20px !important;
                 min-height: 50px !important;
+                text-align: center !important;
             }
         }
 
@@ -389,7 +408,7 @@
             }
         })();
 
-        // ===== 九题数据（原始顺序） =====
+        // ===== 九题数据 =====
         const baseQuestions = [
             {
                 question: "Beef 的座号是：",
@@ -515,7 +534,6 @@
             }
         }
 
-        // ===== 洗牌函数 =====
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -525,29 +543,29 @@
             return copy;
         }
 
-        // ===== 渲染当前题目（动态设置布局模式） =====
         function renderQuestion() {
             const q = currentQuestions[currentQuestionIndex];
             questionText.textContent = q.question;
             const shuffledOptions = shuffleArray(q.options);
             console.log('打乱后的选项顺序:', shuffledOptions);
 
-            // 计算选项最大字符长度（中文字符算1个）
+            // 统计最大长度和选项数量
             let maxLen = 0;
-            shuffledOptions.forEach(opt => {
-                if (opt.length > maxLen) maxLen = opt.length;
-            });
+            shuffledOptions.forEach(opt => { if (opt.length > maxLen) maxLen = opt.length; });
+            const count = shuffledOptions.length;
 
-            // 清除之前的类
-            optionGroup.classList.remove('short-option', 'two-col', 'one-col');
+            // 清除所有类
+            optionGroup.classList.remove('two-option', 'short-option', 'two-col', 'one-col');
 
-            // 根据最大长度设置布局模式
-            if (maxLen <= 4) {
-                optionGroup.classList.add('short-option');   // 四列等宽 Grid
+            // 根据条件和数量设置类
+            if (count === 2) {
+                optionGroup.classList.add('two-option');
+            } else if (maxLen <= 4) {
+                optionGroup.classList.add('short-option');
             } else if (maxLen <= 10) {
-                optionGroup.classList.add('two-col');        // 两列 Grid
+                optionGroup.classList.add('two-col');
             } else {
-                optionGroup.classList.add('one-col');        // 一列 Grid
+                optionGroup.classList.add('one-col');
             }
 
             // 生成按钮
@@ -564,7 +582,6 @@
             document.getElementById('questionView').style.display = 'block';
         }
 
-        // ===== 显示结果 =====
         function showResult(message, type) {
             document.getElementById('questionView').style.display = 'none';
             resultView.classList.add('active');
@@ -572,7 +589,6 @@
             resultMessage.className = 'result-message ' + type;
         }
 
-        // ===== 下一题 =====
         function goToNextQuestion() {
             currentQuestionIndex++;
             if (currentQuestionIndex < currentQuestions.length) {
@@ -584,7 +600,6 @@
             }
         }
 
-        // ===== 模态框控制 =====
         function showModal() {
             score = 0;
             updateScore();
@@ -603,7 +618,6 @@
             document.getElementById('questionView').style.display = 'block';
         }
 
-        // ===== 事件绑定 =====
         optionGroup.addEventListener('click', function(e) {
             const btn = e.target.closest('.option-btn');
             if (!btn) return;
