@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式 ===== */
+        /* ===== 基础样式（与之前完全相同） ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -699,9 +699,14 @@
             return copy;
         }
 
-        // ===== 计算等级 =====
+        // ===== 计算等级（新增 8.33 和 -8.33） =====
         function getGrade(s) {
-            if (s === 8 || s === -8) return 'S';
+            // 精确匹配 8、-8、8.33、-8.33（使用容差）
+            const eps = 1e-9;
+            if (Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
+                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
+                return 'S';
+            }
             let floor = Math.floor(s);
             if (floor === 8) floor = 7;
             if (floor === -8) floor = -7;
@@ -763,9 +768,11 @@
             return '你对Beef的了解还需加强';
         }
 
-        // ===== 根据分数获取颜色（绿色改为洛谷AC绿 #52c41a） =====
+        // ===== 根据分数获取颜色（绿色条件增加 8.33 和 -8.33） =====
         function getScoreColor(s) {
-            if (s > 90 || s === 8 || s === -8) {
+            const eps = 1e-9;
+            if (s > 90 || Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
+                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
                 return '#52c41a';   // 洛谷AC绿
             } else if (s > 50) {
                 return '#f9a825';   // 黄色
