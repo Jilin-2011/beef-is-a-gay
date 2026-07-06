@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式（与之前完全相同） ===== */
+        /* ===== 基础样式 ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -161,6 +161,7 @@
             backdrop-filter: blur(4px);
         }
         .modal-overlay.active { display: flex; }
+        /* ===== 模态框：优化触摸滚动 ===== */
         .modal-box {
             width: 98vw;
             max-width: 1400px;
@@ -174,11 +175,13 @@
             padding: 36px 40px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;  /* 内容从顶部开始，方便滚动 */
             align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease;
-            overflow-y: auto;
+            overflow-y: auto;             /* 允许垂直滚动 */
+            -webkit-overflow-scrolling: touch; /* 改善触摸滚动 */
+            scroll-behavior: smooth;
         }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         .score-display {
@@ -194,6 +197,14 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             letter-spacing: 1px;
             backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+        .question-view {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;  /* 为分数留出空间 */
         }
         .question-view h2 {
             font-size: clamp(2.0rem, 5vmin, 3.6rem);
@@ -203,6 +214,7 @@
             letter-spacing: 0.5px;
             line-height: 1.4;
             text-align: center;
+            width: 100%;
         }
 
         /* ===== 选项组基础样式 ===== */
@@ -214,6 +226,7 @@
             margin: 0 auto;
             justify-content: center;
             flex-wrap: wrap;
+            padding-bottom: 20px; /* 增加底部空间，便于滚动到底部 */
         }
         .option-group button {
             padding: 16px 30px;
@@ -302,6 +315,7 @@
             width: 100%;
             height: 100%;
             text-align: center;
+            padding: 20px 0;
         }
         .result-view.active { display: flex; }
         .result-view .result-message {
@@ -340,6 +354,7 @@
             height: 100%;
             text-align: center;
             gap: 12px;
+            padding: 20px 0;
         }
         .final-result-view.active { display: flex; }
         .final-result-view .final-score {
@@ -394,7 +409,13 @@
             .corner .number { font-size: clamp(2.0rem, 5.5vmin, 3.6rem); }
             .corner .suit { font-size: clamp(1.6rem, 4.5vmin, 3.0rem); }
             .heart-row.two { gap: 15%; }
-            .modal-box { width: 98vw; height: 92vh; padding: 24px 16px; border-radius: 20px; }
+            .modal-box { 
+                width: 98vw; 
+                height: 92vh; 
+                padding: 24px 16px; 
+                border-radius: 20px;
+                justify-content: flex-start; /* 同样修改 */
+            }
             .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
             .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
             .option-group,
@@ -699,9 +720,8 @@
             return copy;
         }
 
-        // ===== 计算等级（新增 8.33 和 -8.33） =====
+        // ===== 计算等级 =====
         function getGrade(s) {
-            // 精确匹配 8、-8、8.33、-8.33（使用容差）
             const eps = 1e-9;
             if (Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
                 Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
@@ -768,18 +788,18 @@
             return '你对Beef的了解还需加强';
         }
 
-        // ===== 根据分数获取颜色（绿色条件增加 8.33 和 -8.33） =====
+        // ===== 根据分数获取颜色 =====
         function getScoreColor(s) {
             const eps = 1e-9;
             if (s > 90 || Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
                 Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
-                return '#52c41a';   // 洛谷AC绿
+                return '#52c41a';
             } else if (s > 50) {
-                return '#f9a825';   // 黄色
+                return '#f9a825';
             } else if (s > 0) {
-                return '#ef6c00';   // 橙色
+                return '#ef6c00';
             } else {
-                return '#d32f2f';   // 红色
+                return '#d32f2f';
             }
         }
 
@@ -845,7 +865,6 @@
             finalGradeSpan.textContent = grade;
             finalCommentSpan.textContent = getComment(grade);
 
-            // 应用颜色
             const color = getScoreColor(finalScore);
             finalScoreSpan.style.color = color;
             finalGradeSpan.style.color = color;
