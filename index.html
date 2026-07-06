@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式 ===== */
+        /* ===== 基础样式（与之前完全相同） ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -161,7 +161,7 @@
             backdrop-filter: blur(4px);
         }
         .modal-overlay.active { display: flex; }
-        /* ===== 模态框：优化触摸滚动 ===== */
+        /* ===== 模态框：居中 + 滚动 ===== */
         .modal-box {
             width: 98vw;
             max-width: 1400px;
@@ -175,12 +175,12 @@
             padding: 36px 40px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;  /* 内容从顶部开始，方便滚动 */
+            justify-content: center;   /* 内容居中 */
             align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease;
-            overflow-y: auto;             /* 允许垂直滚动 */
-            -webkit-overflow-scrolling: touch; /* 改善触摸滚动 */
+            overflow-y: auto;          /* 允许滚动 */
+            -webkit-overflow-scrolling: touch;
             scroll-behavior: smooth;
         }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
@@ -226,7 +226,7 @@
             margin: 0 auto;
             justify-content: center;
             flex-wrap: wrap;
-            padding-bottom: 20px; /* 增加底部空间，便于滚动到底部 */
+            padding-bottom: 20px; /* 底部留白便于滚动 */
         }
         .option-group button {
             padding: 16px 30px;
@@ -414,7 +414,7 @@
                 height: 92vh; 
                 padding: 24px 16px; 
                 border-radius: 20px;
-                justify-content: flex-start; /* 同样修改 */
+                justify-content: center;  /* 同样居中 */
             }
             .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
             .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
