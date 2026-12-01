@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>红桃8 · 十二重测验</title>
     <style>
-        /* ===== 基础样式（与之前完全相同） ===== */
+        /* ===== 基础样式 ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
@@ -175,11 +175,11 @@
             padding: 36px 40px;
             display: flex;
             flex-direction: column;
-            justify-content: center;   /* 内容居中 */
+            justify-content: center;
             align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease;
-            overflow-y: auto;          /* 允许滚动 */
+            overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             scroll-behavior: smooth;
         }
@@ -204,7 +204,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 20px;  /* 为分数留出空间 */
+            margin-top: 20px;
         }
         .question-view h2 {
             font-size: clamp(2.0rem, 5vmin, 3.6rem);
@@ -226,7 +226,7 @@
             margin: 0 auto;
             justify-content: center;
             flex-wrap: wrap;
-            padding-bottom: 20px; /* 底部留白便于滚动 */
+            padding-bottom: 20px;
         }
         .option-group button {
             padding: 16px 30px;
@@ -414,7 +414,7 @@
                 height: 92vh; 
                 padding: 24px 16px; 
                 border-radius: 20px;
-                justify-content: center;  /* 同样居中 */
+                justify-content: center;
             }
             .score-display { top: 16px; right: 16px; font-size: 1.2rem; padding: 6px 16px; }
             .question-view h2 { font-size: 1.8rem; margin: 10px 0 20px 0; }
@@ -553,10 +553,10 @@
             },
             {
                 question: "Beef 的生日是：",
-                options: ["12.04", "2.11", "5.8", "9.15"],
+                options: ["12.07", "2.11", "5.8", "9.1"],
                 handleOption: function(value) {
                     if (value === "2.11") return { message: '回答正确', type: 'correct', points: 5 };
-                    if (value === "12.04") return { message: '这是Josh', type: 'info', points: 0 };
+                    if (value === "12.07") return { message: '这是Josh', type: 'info', points: 0 };
                     return { message: '5891！', type: 'wrong', points: 0 };
                 }
             },
