@@ -781,7 +781,8 @@
         function getGrade(s) {
             const eps = 1e-9;
             if (Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
-                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
+                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps ||
+                Math.abs(s - 39) < eps || Math.abs(s + 39) < eps) {
                 return 'S';
             }
             let floor = Math.floor(s);
@@ -848,8 +849,10 @@
         // ===== 根据分数获取颜色 =====
         function getScoreColor(s) {
             const eps = 1e-9;
-            if (s > 90 || Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
-                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps) {
+            if (s > 90 ||
+                Math.abs(s - 8) < eps || Math.abs(s + 8) < eps ||
+                Math.abs(s - 8.33) < eps || Math.abs(s + 8.33) < eps ||
+                Math.abs(s - 39) < eps || Math.abs(s + 39) < eps) {
                 return '#52c41a';
             } else if (s > 50) {
                 return '#f9a825';
